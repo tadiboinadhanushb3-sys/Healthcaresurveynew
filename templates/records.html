@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Survey Records | HEALTHCARE 360{% endblock %}
+{% block content %}
+<section class="page-heading with-action"><div><span class="eyebrow">DATA MANAGEMENT</span><h1>Survey records</h1><p>{{ total }} records found</p></div><div><a class="btn-secondary" href="{{ url_for('export_csv', search=search, date_from=date_from, date_to=date_to) }}"><i class="fa-solid fa-download"></i> CSV</a><a class="btn-primary" href="{{ url_for('survey') }}"><i class="fa-solid fa-plus"></i> Add survey</a></div></section>
+<form class="filter-bar records-filter panel" method="get">
+  <div class="filter-search"><label>Search</label><input type="search" name="search" value="{{ search }}" placeholder="Locality or observations"></div>
+  <div><label>Age group</label><select name="age"><option value="">All ages</option>{% for r in ages %}<option value="{{ r.age_group }}" {% if age==r.age_group %}selected{% endif %}>{{ r.age_group }}</option>{% endfor %}</select></div>
+  <div><label>Locality</label><select name="locality"><option value="">All locations</option>{% for r in localities %}<option value="{{ r.locality }}" {% if locality==r.locality %}selected{% endif %}>{{ r.locality }}</option>{% endfor %}</select></div>
+  <div><label>From</label><input type="date" name="date_from" value="{{ date_from }}"></div>
+  <div><label>To</label><input type="date" name="date_to" value="{{ date_to }}"></div>
+  <button class="btn-primary" type="submit"><i class="fa-solid fa-filter"></i></button>
+</form>
+<section class="panel table-panel">
+  <div class="table-wrap"><table><thead><tr><th>ID</th><th>Record type</th><th>Age group</th><th>Locality</th><th>Checkups</th><th>Submitted</th><th>Actions</th></tr></thead>
+  <tbody>{% for r in rows %}<tr><td>#{{ r.id }}</td><td><span class="data-badge {% if r.is_demo %}demo{% endif %}">{{ "Illustrative demo" if r.is_demo else "Survey response" }}</span></td><td>{{ r.age_group }}</td><td>{{ r.locality }}</td><td>{{ r.regular_checkups }}</td><td>{{ r.created_at[:10] }}</td><td class="row-actions"><a href="{{ url_for('record_detail', record_id=r.id) }}" title="View"><i class="fa-solid fa-eye"></i></a>{% if current_user.role=='admin' %}<a href="{{ url_for('record_edit', record_id=r.id) }}" title="Edit"><i class="fa-solid fa-pen"></i></a><form method="post" action="{{ url_for('record_delete', record_id=r.id) }}" class="delete-form"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button title="Delete" aria-label="Delete"><i class="fa-solid fa-trash"></i></button></form>{% endif %}</td></tr>{% else %}<tr><td colspan="7" class="empty-table">No records match your filters.</td></tr>{% endfor %}</tbody></table></div>
+  {% if pages > 1 %}<nav class="pagination-wrap"><ul class="pagination"><li><a href="{{ url_for('records', page=page-1 if page>1 else 1, search=search, age=age, locality=locality, date_from=date_from, date_to=date_to) }}">‹</a></li>{% for p in range(1,pages+1) %}<li><a class="{% if p==page %}active{% endif %}" href="{{ url_for('records', page=p, search=search, age=age, locality=locality, date_from=date_from, date_to=date_to) }}">{{ p }}</a></li>{% endfor %}<li><a href="{{ url_for('records', page=page+1 if page<pages else pages, search=search, age=age, locality=locality, date_from=date_from, date_to=date_to) }}">›</a></li></ul></nav>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Survey #{{ row.id }} | HEALTHCARE 360{% endblock %}
+{% block content %}
+<section class="page-heading with-action"><div><span class="eyebrow">SURVEY RECORD</span><h1>Response #{{ row.id }}</h1><p>Submitted {{ row.created_at }}</p></div><a class="btn-secondary" href="{{ url_for('records') }}"><i class="fa-solid fa-arrow-left"></i> Back</a></section>
+{% if row.is_demo %}<aside class="data-disclosure"><i class="fa-solid fa-circle-info"></i><span>This is an <strong>illustrative synthetic demo response</strong>, added to demonstrate the dashboard. It is not a real community survey.</span></aside>{% endif %}
+<section class="panel detail-panel"><div class="detail-grid">
+  {% for label,value in [('Age group',row.age_group),('Gender',row.gender or 'Not specified'),('Locality',row.locality),('Chronic disease awareness',row.chronic_awareness),('Exercise frequency',row.exercise_frequency),('Dietary habits',row.dietary_habits),('Stress management',row.stress_management),('Sleep habits',row.sleep_habits),('Regular health checkups',row.regular_checkups),('BP awareness',row.bp_awareness),('Blood sugar awareness',row.sugar_awareness),('Risk factor knowledge',row.risk_factor_knowledge)] %}
+  <div><span>{{ label }}</span><strong>{{ value }}</strong></div>{% endfor %}
+</div><div class="observation-box"><strong>Optional observations</strong><p>{{ row.observations or 'No observations provided.' }}</p></div></section>
+{% endblock %}

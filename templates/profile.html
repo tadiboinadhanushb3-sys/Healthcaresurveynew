@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Profile | HEALTHCARE 360{% endblock %}
+{% block content %}
+<section class="page-heading"><div><span class="eyebrow">ACCOUNT</span><h1>My profile</h1></div></section>
+<section class="profile-grid">
+  <article class="panel profile-card"><div class="profile-avatar">{{ user.name[0] }}</div><h3>{{ user.name }}</h3><p>{{ user.email }}</p><span class="role-badge">{{ user.role|title }}</span></article>
+  <article class="panel activity-card"><div class="panel-head"><div><span class="eyebrow">RECENT ACTIVITY</span><h3>Account log</h3></div></div>{% for item in activity %}<div class="activity-row"><i class="fa-solid fa-clock-rotate-left"></i><div><strong>{{ item.action|replace('_',' ')|title }}</strong><small>{{ item.details or '' }} · {{ item.created_at }}</small></div></div>{% else %}<p class="muted">No recorded activity.</p>{% endfor %}</article>
+</section>
+{% endblock %}

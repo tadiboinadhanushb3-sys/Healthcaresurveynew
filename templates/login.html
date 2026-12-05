@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Sign in | HEALTHCARE 360{% endblock %}
+{% block auth_content %}
+<section class="auth-layout">
+  <div class="auth-showcase">
+    <div class="auth-brand"><div class="brand-mark"><i class="fa-solid fa-heart-pulse"></i></div><span>HEALTHCARE <b>360</b></span></div>
+    <div class="showcase-content">
+      <span class="eyebrow">COMMUNITY HEALTH PLATFORM</span>
+      <h1>Building healthier communities together.</h1>
+      <p>Collect responsible survey insights and transform community data into preventive healthcare awareness.</p>
+      <div class="showcase-points"><span><i class="fa-solid fa-shield-heart"></i> Secure records</span><span><i class="fa-solid fa-chart-line"></i> Live insights</span></div>
+    </div>
+  </div>
+  <div class="auth-panel">
+    <form class="auth-card" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <span class="eyebrow">WELCOME BACK</span>
+      <h2>Sign in to your account</h2>
+      <p class="muted">Manage community healthcare surveys and insights.</p>
+      <label>Email address</label>
+      <div class="input-icon"><i class="fa-solid fa-envelope"></i><input type="email" name="email" required placeholder="you@example.com"></div>
+      <label>Password</label>
+      <div class="input-icon"><i class="fa-solid fa-lock"></i><input type="password" name="password" required placeholder="Enter your password"></div>
+      <div class="auth-options"><label><input type="checkbox"> Remember me</label><a href="{{ url_for('forgot_password') }}">Forgot password?</a></div>
+      <button class="btn-primary w-100" type="submit">Sign in <i class="fa-solid fa-arrow-right"></i></button>
+      <p class="auth-switch">New community volunteer? <a href="{{ url_for('register') }}">Create account</a></p>
+    </form>
+  </div>
+</section>
+{% endblock %}

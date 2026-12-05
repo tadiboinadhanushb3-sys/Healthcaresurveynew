@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Edit Survey #{{ row.id }} | HEALTHCARE 360{% endblock %}
+{% block content %}
+<section class="page-heading"><div><span class="eyebrow">ADMIN MANAGEMENT</span><h1>Edit survey #{{ row.id }}</h1></div></section>
+<form class="panel edit-form" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="form-grid">
+    <div><label>Age group</label><select name="age_group" required>{% for v in ['Under 18','18-30','31-45','46-60','61+'] %}<option {% if row.age_group==v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+    <div><label>Gender</label><select name="gender"><option value="">Prefer not to say</option>{% for v in ['Female','Male','Non-binary','Other'] %}<option {% if row.gender==v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+    <div class="full"><label>Locality</label><input name="locality" value="{{ row.locality }}" required></div>
+    {% for field,label,options in [
+      ('chronic_awareness','Chronic disease awareness',['Yes','Somewhat','No']),
+      ('exercise_frequency','Exercise frequency',['Regularly (5+ days/week)','Sometimes (2-4 days/week)','Rarely (once/week)','Never']),
+      ('dietary_habits','Dietary habits',['Balanced, mostly home-prepared','Mixed diet','Frequently processed foods','Limited access to varied foods']),
+      ('stress_management','Stress management',['I use healthy coping practices','I sometimes manage stress','I find it difficult to manage stress','Prefer not to say']),
+      ('sleep_habits','Sleep habits',['7-8 hours consistently','6-7 hours','Less than 6 hours','Irregular sleep']),
+      ('regular_checkups','Regular checkups',['Yes, every year','Yes, when needed','No, not regularly','Not sure']),
+      ('bp_awareness','Blood pressure awareness',['Yes','Somewhat','No']),
+      ('sugar_awareness','Blood sugar awareness',['Yes','Somewhat','No']),
+      ('risk_factor_knowledge','Risk factor knowledge',['Good knowledge','Basic knowledge','Limited knowledge','No knowledge'])
+    ] %}
+    <div><label>{{ label }}</label><select name="{{ field }}" required>{% for v in options %}<option {% if row[field]==v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>{% endfor %}
+    <div class="full"><label>Observations</label><textarea name="observations" rows="4">{{ row.observations or '' }}</textarea></div>
+  </div>
+  <div class="form-actions"><a class="btn-secondary" href="{{ url_for('record_detail', record_id=row.id) }}">Cancel</a><button class="btn-primary">Save changes</button></div>
+</form>
+{% endblock %}

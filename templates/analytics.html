@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Analytics | HEALTHCARE 360{% endblock %}
+{% block content %}
+<section class="page-heading with-action"><div><span class="eyebrow">HEALTH ANALYTICS</span><h1>Community health insights</h1><p>{{ total }} records match the current view</p></div><a class="btn-primary" href="{{ url_for('export_csv', date_from=date_from, date_to=date_to, search=search) }}"><i class="fa-solid fa-download"></i> Export CSV</a></section>
+{% if demo_total %}
+<aside class="data-disclosure"><i class="fa-solid fa-circle-info"></i><span><strong>Demo data is included.</strong> {{ demo_total }} of these {{ total }} records are synthetic examples for visualization, not actual community findings. Every chart shows the response count; hover or tap a mark to view its count and percentage.</span></aside>
+{% endif %}
+<form class="filter-bar panel" method="get">
+  <div><label>From</label><input type="date" name="date_from" value="{{ date_from }}"></div>
+  <div><label>To</label><input type="date" name="date_to" value="{{ date_to }}"></div>
+  <div class="filter-search"><label>Search</label><input type="search" name="search" value="{{ search }}" placeholder="Locality or response"></div>
+  <button class="btn-primary" type="submit"><i class="fa-solid fa-filter"></i> Apply</button>
+</form>
+<section class="analytics-grid">
+  {% for key, section, heading, kind in [
+    ('age','DEMOGRAPHICS','Age group analysis','bar'),
+    ('awareness','AWARENESS','Chronic disease awareness','doughnut'),
+    ('exercise','LIFESTYLE','Exercise frequency','bar'),
+    ('diet','NUTRITION','Dietary habits','bar'),
+    ('checkups','PREVENTION','Regular health checkups','doughnut'),
+    ('bp','SCREENING','Blood pressure awareness','doughnut')
+  ] %}
+  <article class="panel analytics-card">
+    <div class="panel-head"><div><span class="eyebrow">{{ section }}</span><h3>{{ heading }}</h3><small class="chart-subtitle">Count and percentage of filtered responses</small></div></div>
+    {% if data[key]['values'] %}<div class="chart-wrap"><canvas class="analytics-chart" data-chart="{{ kind }}" data-values="{{ data[key]|tojson|forceescape }}"></canvas></div>{% else %}<div class="chart-empty">No responses match these filters.</div>{% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

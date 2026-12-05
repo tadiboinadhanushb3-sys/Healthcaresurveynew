@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}HEALTHCARE 360{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/visualization.css') }}" rel="stylesheet">
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loader-brand"><div class="brand-mark"><i class="fa-solid fa-heart-pulse"></i></div><strong>HEALTHCARE <span>360</span></strong></div>
+    <h2>Community Health &amp; Prevention</h2>
+    <div class="loader-ring"></div>
+    <div class="loader-progress"><span></span></div>
+  </div>
+  {% if current_user %}
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><i class="fa-solid fa-heart-pulse"></i></div>
+      <div><strong>HEALTHCARE</strong><span>360</span></div>
+    </div>
+    <nav class="side-nav">
+      <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
+        <i class="fa-solid fa-grid-2"></i><span>Dashboard</span>
+      </a>
+      <a href="{{ url_for('survey') }}" class="{% if request.endpoint == 'survey' %}active{% endif %}">
+        <i class="fa-solid fa-clipboard-question"></i><span>Community Survey</span>
+      </a>
+      <a href="{{ url_for('analytics') }}" class="{% if request.endpoint == 'analytics' %}active{% endif %}">
+        <i class="fa-solid fa-chart-pie"></i><span>Analytics</span>
+      </a>
+      <a href="{{ url_for('records') }}" class="{% if request.endpoint in ['records','record_detail','record_edit'] %}active{% endif %}">
+        <i class="fa-solid fa-table-list"></i><span>Survey Records</span>
+      </a>
+      <a href="{{ url_for('awareness') }}" class="{% if request.endpoint == 'awareness' %}active{% endif %}">
+        <i class="fa-solid fa-book-medical"></i><span>Health Awareness</span>
+      </a>
+      <a href="{{ url_for('reports') }}" class="{% if request.endpoint == 'reports' %}active{% endif %}">
+        <i class="fa-solid fa-file-waveform"></i><span>Reports</span>
+      </a>
+      {% if current_user.role == 'admin' %}
+      <a href="{{ url_for('users') }}" class="{% if request.endpoint == 'users' %}active{% endif %}">
+        <i class="fa-solid fa-users-gear"></i><span>Manage Users</span>
+      </a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-footer">
+      <a href="{{ url_for('profile') }}"><i class="fa-solid fa-user-circle"></i> Profile</a>
+    </div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="icon-btn" id="sidebarToggle" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+      <div class="topbar-location"><i class="fa-solid fa-location-dot"></i> Powerpet, Eluru, Andhra Pradesh</div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+        <div class="user-chip"><span>{{ current_user.name[0] }}</span><div><strong>{{ current_user.name }}</strong><small>{{ current_user.role|title }}</small></div></div>
+        <form method="post" action="{{ url_for('logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="icon-btn" title="Logout" aria-label="Logout"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+        </form>
+      </div>
+    </header>
+    <main class="content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  {% else %}
+  <main>{% block auth_content %}{% endblock %}</main>
+  {% endif %}
+
+  <div class="toast-stack" id="toastStack">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+      <div class="toast-message {{ category }}"><i class="fa-solid fa-circle-{% if category == 'success' %}check{% elif category == 'danger' %}exclamation{% else %}info{% endif %}"></i><span>{{ message }}</span></div>
+      {% endfor %}
+    {% endwith %}
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | HEALTHCARE 360{% endblock %}
+{% block content %}
+<section class="welcome-row">
+  <div>
+    <span class="eyebrow">COMMUNITY HEALTH OVERVIEW</span>
+    <h1>Welcome to <span>HEALTHCARE 360</span></h1>
+    <p>Building healthier communities through awareness and preventive healthcare.</p>
+  </div>
+  <div class="date-chip"><i class="fa-regular fa-calendar"></i>{{ now.strftime('%d %B %Y') }}</div>
+</section>
+
+<aside class="data-disclosure">
+  <i class="fa-solid fa-circle-info"></i>
+  <span><strong>Illustrative demo data:</strong> {{ stats.demo_total }} synthetic responses are included to preview the charts. They are not real Powerpet survey findings. New submissions are saved as actual survey responses.</span>
+</aside>
+
+<section class="stat-grid">
+  <article class="stat-card"><div class="stat-icon teal"><i class="fa-solid fa-users"></i></div><div><span>Survey responses</span><strong>{{ stats.total }}</strong><small>Includes clearly marked demo records</small></div></article>
+  <article class="stat-card"><div class="stat-icon blue"><i class="fa-solid fa-brain"></i></div><div><span>Chronic disease awareness</span><strong>{{ stats.awareness }}%</strong><small>Answered “Yes” · all records</small></div></article>
+  <article class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-person-running"></i></div><div><span>Regular exercise</span><strong>{{ stats.exercise }}%</strong><small>2 or more days/week · all records</small></div></article>
+  <article class="stat-card"><div class="stat-icon orange"><i class="fa-solid fa-stethoscope"></i></div><div><span>Annual health checkups</span><strong>{{ stats.checkups }}%</strong><small>Answered “Yes, every year”</small></div></article>
+  <article class="stat-card"><div class="stat-icon blue"><i class="fa-solid fa-heart-pulse"></i></div><div><span>BP &amp; blood sugar awareness</span><strong>{{ stats.monitoring }}%</strong><small>Answered “Yes” to both</small></div></article>
+</section>
+
+<section class="dashboard-grid">
+  <article class="panel chart-panel">
+    <div class="panel-head"><div><span class="eyebrow">DEMOGRAPHICS</span><h3>Age distribution</h3><small class="chart-subtitle">Response count by age group</small></div></div>
+    {% if stats.total %}<div class="chart-wrap"><canvas id="ageChart" data-values="{{ chart_data.age|tojson|forceescape }}"></canvas></div>{% else %}<div class="chart-empty">Survey data will appear here after the first response.</div>{% endif %}
+  </article>
+  <article class="panel chart-panel">
+    <div class="panel-head"><div><span class="eyebrow">AWARENESS</span><h3>Chronic disease awareness</h3><small class="chart-subtitle">Response count and share</small></div></div>
+    {% if stats.total %}<div class="chart-wrap"><canvas id="awarenessChart" data-values="{{ chart_data.awareness|tojson|forceescape }}"></canvas></div>{% else %}<div class="chart-empty">Survey data will appear here after the first response.</div>{% endif %}
+  </article>
+  <article class="panel chart-panel">
+    <div class="panel-head"><div><span class="eyebrow">LIFESTYLE</span><h3>Exercise frequency</h3><small class="chart-subtitle">Response count by frequency</small></div></div>
+    {% if stats.total %}<div class="chart-wrap"><canvas id="exerciseChart" data-values="{{ chart_data.exercise|tojson|forceescape }}"></canvas></div>{% else %}<div class="chart-empty">Survey data will appear here after the first response.</div>{% endif %}
+  </article>
+</section>
+
+<section class="lower-grid">
+  <article class="panel">
+    <div class="panel-head"><div><span class="eyebrow">LATEST ACTIVITY</span><h3>Recent survey submissions</h3></div><a href="{{ url_for('records') }}">View all</a></div>
+    <div class="table-wrap">
+      <table><thead><tr><th>ID</th><th>Type</th><th>Age group</th><th>Locality</th><th>Exercise</th><th>Date</th></tr></thead>
+      <tbody>
+      {% for r in recent %}
+      <tr><td>#{{ r.id }}</td><td><span class="data-badge {% if r.is_demo %}demo{% endif %}">{{ "Demo" if r.is_demo else "Survey" }}</span></td><td>{{ r.age_group }}</td><td>{{ r.locality }}</td><td>{{ r.exercise_frequency }}</td><td>{{ r.created_at[:10] }}</td></tr>
+      {% else %}<tr><td colspan="6" class="empty-table">No survey submissions yet.</td></tr>{% endfor %}
+      </tbody></table>
+    </div>
+  </article>
+  <aside class="quick-panel panel">
+    <div class="panel-head"><div><span class="eyebrow">SHORTCUTS</span><h3>Quick actions</h3></div></div>
+    <a href="{{ url_for('survey') }}" class="quick-action primary"><i class="fa-solid fa-plus"></i><span>Add survey<small>Record a community response</small></span><i class="fa-solid fa-chevron-right"></i></a>
+    <a href="{{ url_for('analytics') }}" class="quick-action"><i class="fa-solid fa-chart-simple"></i><span>View analytics<small>Explore health insights</small></span><i class="fa-solid fa-chevron-right"></i></a>
+    <a href="{{ url_for('export_csv') }}" class="quick-action"><i class="fa-solid fa-download"></i><span>Export report<small>Download survey CSV</small></span><i class="fa-solid fa-chevron-right"></i></a>
+    <a href="{{ url_for('awareness') }}" class="quick-action"><i class="fa-solid fa-book-medical"></i><span>Health awareness<small>Educational resources</span><i class="fa-solid fa-chevron-right"></i></a>
+  </aside>
+</section>
+{% endblock %}

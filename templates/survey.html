@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Community Survey | HEALTHCARE 360{% endblock %}
+{% block content %}
+<section class="page-heading"><div><span class="eyebrow">COMMUNITY SURVEY</span><h1>Participant health survey</h1><p>Anonymous response · No names or contact details collected</p></div></section>
+<form class="survey-layout" method="post" id="surveyForm">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <aside class="survey-progress panel">
+    <h3>Survey sections</h3>
+    <a href="#participant" class="active"><span>1</span>Participant information</a>
+    <a href="#lifestyle"><span>2</span>Lifestyle practices</a>
+    <a href="#preventive"><span>3</span>Preventive healthcare</a>
+    <a href="#additional"><span>4</span>Additional information</a>
+  </aside>
+  <div class="survey-sections">
+    <section class="panel form-section" id="participant">
+      <div class="section-number">01</div><div><span class="eyebrow">PARTICIPANT INFORMATION</span><h3>About the participant</h3></div>
+      <div class="form-grid">
+        <div><label>Age group *</label><select name="age_group" required><option value="">Select age group</option><option>Under 18</option><option>18-30</option><option>31-45</option><option>46-60</option><option>61+</option></select></div>
+        <div><label>Gender <small>(optional)</small></label><select name="gender"><option value="">Prefer not to say</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Other</option></select></div>
+        <div class="full"><label>Locality *</label><select name="locality" required><option value="">Select locality</option><option>Powerpet</option><option>Sanivarapupeta</option><option>Eluru Town</option><option>Near Eluru</option><option>Other</option></select></div>
+        <fieldset class="full"><legend>Are you aware of common chronic diseases? *</legend>
+          <div class="choice-row"><label><input type="radio" name="chronic_awareness" value="Yes" required><span>Yes</span></label><label><input type="radio" name="chronic_awareness" value="Somewhat"><span>Somewhat</span></label><label><input type="radio" name="chronic_awareness" value="No"><span>No</span></label></div>
+        </fieldset>
+      </div>
+    </section>
+    <section class="panel form-section" id="lifestyle">
+      <div class="section-number">02</div><div><span class="eyebrow">LIFESTYLE PRACTICES</span><h3>Daily health habits</h3></div>
+      <div class="form-grid">
+        <div><label>Exercise frequency *</label><select name="exercise_frequency" required><option value="">Select frequency</option><option>Regularly (5+ days/week)</option><option>Sometimes (2-4 days/week)</option><option>Rarely (once/week)</option><option>Never</option></select></div>
+        <div><label>Dietary habits *</label><select name="dietary_habits" required><option value="">Select dietary pattern</option><option>Balanced, mostly home-prepared</option><option>Mixed diet</option><option>Frequently processed foods</option><option>Limited access to varied foods</option></select></div>
+        <div><label>Stress management *</label><select name="stress_management" required><option value="">Select response</option><option>I use healthy coping practices</option><option>I sometimes manage stress</option><option>I find it difficult to manage stress</option><option>Prefer not to say</option></select></div>
+        <div><label>Sleep habits *</label><select name="sleep_habits" required><option value="">Select sleep pattern</option><option>7-8 hours consistently</option><option>6-7 hours</option><option>Less than 6 hours</option><option>Irregular sleep</option></select></div>
+      </div>
+    </section>
+    <section class="panel form-section" id="preventive">
+      <div class="section-number">03</div><div><span class="eyebrow">PREVENTIVE HEALTHCARE</span><h3>Screening and awareness</h3></div>
+      <div class="form-grid">
+        <div><label>Regular health checkups? *</label><select name="regular_checkups" required><option value="">Select response</option><option>Yes, every year</option><option>Yes, when needed</option><option>No, not regularly</option><option>Not sure</option></select></div>
+        <div><label>Know about blood pressure monitoring? *</label><select name="bp_awareness" required><option value="">Select response</option><option>Yes</option><option>Somewhat</option><option>No</option></select></div>
+        <div><label>Know about blood sugar monitoring? *</label><select name="sugar_awareness" required><option value="">Select response</option><option>Yes</option><option>Somewhat</option><option>No</option></select></div>
+        <div><label>Knowledge of chronic disease risk factors? *</label><select name="risk_factor_knowledge" required><option value="">Select response</option><option>Good knowledge</option><option>Basic knowledge</option><option>Limited knowledge</option><option>No knowledge</option></select></div>
+      </div>
+    </section>
+    <section class="panel form-section" id="additional">
+      <div class="section-number">04</div><div><span class="eyebrow">ADDITIONAL INFORMATION</span><h3>Optional observations</h3></div>
+      <label>Anonymous observations <small>(optional)</small></label><textarea name="observations" rows="4" maxlength="1000" placeholder="Share a general community observation..."></textarea>
+      <label class="confirm-check"><input type="checkbox" name="participation_confirmed" required><span>I confirm that this survey is voluntary and my response may be used for community health awareness analysis.</span></label>
+      <div class="form-actions"><button type="reset" class="btn-secondary" id="clearSurvey">Clear form</button><button type="submit" class="btn-primary">Submit survey <i class="fa-solid fa-arrow-right"></i></button></div>
+    </section>
+  </div>
+</form>
+{% endblock %}

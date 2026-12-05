@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Reports | HEALTHCARE 360{% endblock %}
+{% block content %}
+<section class="page-heading"><div><span class="eyebrow">REPORT CENTER</span><h1>Survey report generation</h1><p>Generate exports from actual database records</p></div></section>
+<form class="filter-bar panel" method="get"><div><label>From</label><input type="date" name="date_from" value="{{ date_from }}"></div><div><label>To</label><input type="date" name="date_to" value="{{ date_to }}"></div><button class="btn-primary" type="submit">Apply date range</button></form>
+<section class="report-grid">
+  <article class="panel report-summary"><div class="report-icon"><i class="fa-solid fa-file-lines"></i></div><div><span class="eyebrow">DATABASE SUMMARY</span><h3>Community survey report</h3><p>Powerpet, Eluru, Andhra Pradesh</p><p class="report-demo-note">{{ stats.demo_total }} synthetic demo responses are included; not actual field findings.</p></div><div class="report-stats"><span><strong>{{ stats.total }}</strong>Responses</span><span><strong>{{ stats.awareness }}%</strong>Awareness*</span><span><strong>{{ stats.checkups }}%</strong>Checkups*</span></div></article>
+  <article class="panel export-card"><div class="export-icon csv"><i class="fa-solid fa-file-csv"></i></div><h3>CSV report</h3><p>Structured spreadsheet data suitable for analysis.</p><a class="btn-secondary w-100" href="{{ url_for('export_csv', date_from=date_from, date_to=date_to) }}"><i class="fa-solid fa-download"></i> Download CSV</a></article>
+  <article class="panel export-card"><div class="export-icon pdf"><i class="fa-solid fa-file-pdf"></i></div><h3>PDF report</h3><p>Professional summary for college submission.</p><a class="btn-primary w-100" href="{{ url_for('export_pdf', date_from=date_from, date_to=date_to) }}"><i class="fa-solid fa-download"></i> Download PDF</a></article>
+</section>
+<section class="panel disclosure"><i class="fa-solid fa-circle-info"></i><div><strong>Data disclosure</strong><p>* Aggregate statistics include clearly labeled synthetic demo responses so the charts can be previewed. Treat them as demonstration-only, not as actual survey findings. Individual records and CSV exports identify each record type.</p></div></section>
+{% endblock %}

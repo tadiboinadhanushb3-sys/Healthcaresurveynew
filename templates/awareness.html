@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Health Awareness | HEALTHCARE 360{% endblock %}
+{% block content %}
+<section class="page-heading"><div><span class="eyebrow">COMMUNITY EDUCATION</span><h1>Health awareness library</h1><p>Responsible, practical guidance for preventive health</p></div></section>
+<section class="awareness-grid">
+  {% for title, icon, intro, risks, prevention in topics %}
+  <article class="awareness-card panel">
+    <div class="awareness-icon"><i class="fa-solid fa-{{ icon }}"></i></div>
+    <h3>{{ title }}</h3>
+    <p>{{ intro }}</p>
+    <div><strong><i class="fa-solid fa-triangle-exclamation"></i> Common risk factors</strong><ul>{% for risk in risks %}<li>{{ risk }}</li>{% endfor %}</ul></div>
+    <div><strong><i class="fa-solid fa-shield-heart"></i> Prevention methods</strong><ul>{% for item in prevention %}<li>{{ item }}</li>{% endfor %}</ul></div>
+  </article>
+  {% endfor %}
+</section>
+<section class="ten-steps panel">
+  <div><span class="eyebrow">DAILY HEALTH CHECKLIST</span><h2>10 Steps to a healthier life</h2></div>
+  <ol>{% for step in ["Eat a balanced diet","Move regularly","Avoid tobacco","Manage stress","Sleep consistently","Stay hydrated","Schedule preventive screenings","Maintain healthy hygiene","Protect oral health","Seek qualified medical advice when needed"] %}<li><span>{{ loop.index }}</span>{{ step }}</li>{% endfor %}</ol>
+</section>
+{% endblock %}
